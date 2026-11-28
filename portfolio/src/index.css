@@ -198,7 +198,7 @@ main {
   aspect-ratio: 340/400;
   overflow: hidden;
   padding: 0;
-  background: #1b1328;
+  background: var(--bg);
   border: 1px solid var(--line);
   isolation: isolate;
 }
@@ -503,14 +503,19 @@ main {
   box-shadow: 0 0 0.65rem #d295ff;
 }
 
-.lamp-on .portrait img:not(.revealed) {
+@media (hover: hover) and (pointer: fine) {
+  .portfolio:not(.lamp-on) .portrait:hover img:not(.revealed) {
+    opacity: 1;
+    mask-image: radial-gradient(
+      circle 135px at var(--portrait-light-x, 50%) var(--portrait-light-y, 50%),
+      #000 30%,
+      transparent 100%
+    );
+  }
+}
+
+.lamp-on .portrait img {
   opacity: 1;
-  filter: saturate(0.55) sepia(0.2) hue-rotate(235deg);
-  mask-image: radial-gradient(
-    circle 115px at var(--portrait-light-x, 50%) var(--portrait-light-y, 50%),
-    #000 25%,
-    transparent 100%
-  );
 }
 
 .lamp-on .portrait:hover {

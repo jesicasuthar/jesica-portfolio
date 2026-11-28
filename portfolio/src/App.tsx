@@ -138,11 +138,8 @@ export default function App() {
     if (!background || !frame) return;
 
     const aim = (x: number, y: number) => {
-      const bounds = frame.getBoundingClientRect();
       background.style.setProperty('--light-x', `${x}px`);
       background.style.setProperty('--light-y', `${y}px`);
-      frame.style.setProperty('--portrait-light-x', `${x - bounds.left}px`);
-      frame.style.setProperty('--portrait-light-y', `${y - bounds.top}px`);
     };
     const move = (event: PointerEvent) => aim(event.clientX, event.clientY);
     const escape = (event: KeyboardEvent) => {
@@ -254,6 +251,11 @@ export default function App() {
                 ref={portraitFrame}
                 aria-pressed={portrait}
                 aria-label="Reveal original portrait"
+                onPointerMove={({ currentTarget, clientX, clientY }) => {
+                  const bounds = currentTarget.getBoundingClientRect();
+                  currentTarget.style.setProperty('--portrait-light-x', `${clientX - bounds.left}px`);
+                  currentTarget.style.setProperty('--portrait-light-y', `${clientY - bounds.top}px`);
+                }}
                 onClick={() => setPortrait((value) => !value)}
               >
                 <DottedPhotoCanvas
