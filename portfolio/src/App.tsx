@@ -162,7 +162,7 @@ function FooterMeta() {
 function composeFeedback(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
   const fields = new FormData(event.currentTarget);
-  const subject = encodeURIComponent(String(fields.get('subject')).trim());
+  const subject = encodeURIComponent('Portfolio feedback');
   const body = encodeURIComponent(
     String(fields.get('message')).trim().replace(/\r?\n/g, '\r\n'),
   );
@@ -283,21 +283,9 @@ export default function App() {
           <a
             className="header-email"
             href="#write-email"
-            aria-label="Write me an email"
-            title="Write me an email"
+            title="Go to the email form"
           >
-            <svg
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m4 7 8 6 8-6" />
-            </svg>
+            Email me <span aria-hidden="true">↗</span>
           </a>
           <a href={GH}>GitHub</a>
           <a href={LINKEDIN}>LinkedIn</a>
@@ -330,7 +318,7 @@ export default function App() {
               <h1>
                 Jesica
                 <br />
-                Suthar<span>.</span>
+                <em>Suthar</em>
               </h1>
               <p className="intro">
                 I’m a computer science graduate working across applied AI,
@@ -358,6 +346,7 @@ export default function App() {
                   dotSpacing={5}
                   dotRadius={2.1}
                 />
+                <img className="portrait-photo" src="/profile.jpg" alt="" />
               </div>
             </figure>
           </section>
@@ -510,17 +499,14 @@ export default function App() {
                 love to hear it.
               </p>
               <label>
-                Subject
-                <input
-                  name="subject"
+                Feedback
+                <textarea
+                  name="message"
+                  placeholder="Write your feedback…"
                   required
-                  maxLength={120}
-                  defaultValue="Portfolio feedback"
+                  rows={4}
+                  maxLength={1500}
                 />
-              </label>
-              <label>
-                Message
-                <textarea name="message" required rows={4} maxLength={1500} />
               </label>
               <button className="primary" type="submit">
                 Open email draft
@@ -536,7 +522,7 @@ export default function App() {
               {lampOn && (
                 <button
                   type="button"
-                  className="lamp-toggle"
+                  className="text-action"
                   onClick={() => setLampOn(false)}
                 >
                   Turn off UV lamp
