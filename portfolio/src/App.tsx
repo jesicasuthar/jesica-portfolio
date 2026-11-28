@@ -196,7 +196,6 @@ export default function App() {
             className="lamp-toggle"
             type="button"
             aria-pressed={lampOn}
-            aria-describedby="lamp-hint"
             onClick={() => setLampOn((value) => !value)}
           >
             <span className="lamp-indicator" aria-hidden="true" />
@@ -271,11 +270,6 @@ export default function App() {
                   alt=""
                 />
               </button>
-              <figcaption id="lamp-hint">
-                {lampOn
-                  ? 'Move the pointer or tap to aim the light. Select the portrait to see it in full.'
-                  : 'Turn on the UV lamp to explore, or select the portrait to reveal it.'}
-              </figcaption>
             </figure>
           </section>
           <section className="about-note" aria-label="About Jesica">

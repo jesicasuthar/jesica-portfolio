@@ -154,7 +154,6 @@ main {
   gap: clamp(1.4rem, 4vw, 4rem);
 }
 .eyebrow,
-figcaption,
 .chapter-date span {
   font: 500 0.875rem/1.55 var(--mono);
   color: var(--accent);
@@ -199,7 +198,7 @@ figcaption,
   aspect-ratio: 340/400;
   overflow: hidden;
   padding: 0;
-  background: #142522;
+  background: #1b1328;
   border: 1px solid var(--line);
   isolation: isolate;
 }
@@ -222,10 +221,6 @@ figcaption,
 }
 .portrait:hover {
   border-color: var(--accent);
-}
-figcaption {
-  margin-top: 0.65rem;
-  color: var(--muted);
 }
 .about-note {
   border-top: 1px solid var(--line);

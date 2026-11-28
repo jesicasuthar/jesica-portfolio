@@ -36,7 +36,7 @@ export function DottedPhotoCanvas({
   dotRadius = 2.4,
   width = 340,
   height = 400,
-  color = '139,255,232',
+  color = '208,159,255',
 }: DottedPhotoCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -49,7 +49,7 @@ export function DottedPhotoCanvas({
     parsedColor.length === 3 &&
     parsedColor.every((value) => value >= 0 && value <= 255)
       ? ([parsedColor[0], parsedColor[1], parsedColor[2]] as const)
-      : ([155, 249, 235] as const);
+      : ([208, 159, 255] as const);
 
   const DARK = LIGHT.map((value) => Math.max(0, Math.round(value * 0.42))) as [number, number, number];
 
@@ -104,7 +104,7 @@ export function DottedPhotoCanvas({
         ? 1
         : Math.min(1, (now - start) / INTRO_MS);
 
-      ctx.fillStyle = '#021d2d';
+      ctx.fillStyle = '#1b1328';
       ctx.fillRect(0, 0, width, height);
 
       for (const d of dots) {
@@ -298,9 +298,9 @@ export function DottedPhotoCanvas({
       }
 
       if (raw.length === 0) {
-        ctx.fillStyle = '#021d2d';
+        ctx.fillStyle = '#1b1328';
         ctx.fillRect(0, 0, width, height);
-        ctx.fillStyle = '#8BFFE8';
+        ctx.fillStyle = '#d09fff';
         ctx.font =
           `italic ${Math.floor(width * 0.35)}px Georgia, serif`;
         ctx.textAlign = 'center';
@@ -365,9 +365,9 @@ export function DottedPhotoCanvas({
     img.onerror = () => {
       if (cancelled) return;
 
-      ctx.fillStyle = '#021d2d';
+      ctx.fillStyle = '#1b1328';
       ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = '#8BFFE8';
+      ctx.fillStyle = '#d09fff';
       ctx.font =
         `italic ${Math.floor(width * 0.35)}px Georgia, serif`;
       ctx.textAlign = 'center';
