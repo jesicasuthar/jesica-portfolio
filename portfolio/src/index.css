@@ -102,15 +102,6 @@ article[id] {
   align-items: center;
   gap: 0.8rem;
 }
-.wordmark span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font: 500 0.85rem var(--mono);
-}
 .mast-links {
   display: flex;
   gap: clamp(0.8rem, 3vw, 2rem);
@@ -192,35 +183,17 @@ main {
   color: var(--bg);
 }
 .portrait {
-  display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 340/400;
+  aspect-ratio: 340 / 400;
   overflow: hidden;
-  padding: 0;
   background: var(--bg);
-  border: 1px solid var(--line);
-  isolation: isolate;
 }
 .dotted-photo-container,
-.dotted-photo-canvas,
-.portrait img {
+.dotted-photo-canvas {
   display: block;
   width: 100%;
   height: 100%;
-}
-.portrait img {
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.portrait img.revealed {
-  opacity: 1;
-}
-.portrait:hover {
-  border-color: var(--accent);
 }
 .about-note {
   border-top: 1px solid var(--line);
@@ -503,21 +476,198 @@ main {
   box-shadow: 0 0 0.65rem #d295ff;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .portfolio:not(.lamp-on) .portrait:hover img:not(.revealed) {
-    opacity: 1;
-    mask-image: radial-gradient(
-      circle 135px at var(--portrait-light-x, 50%) var(--portrait-light-y, 50%),
-      #000 30%,
-      transparent 100%
-    );
+:root {
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --header-height: 78px;
+}
+
+.portfolio {
+  --timeline: #f3c481;
+  --projects: #9fe2e5;
+  --toolkit: #a9c7ff;
+  --credentials: #d9b5ff;
+  --contact: #ffb5bf;
+  --current-accent: var(--accent);
+}
+
+.portfolio[data-active='experience'] {
+  --current-accent: var(--timeline);
+}
+.portfolio[data-active='projects'] {
+  --current-accent: var(--projects);
+}
+.portfolio[data-active='skills'] {
+  --current-accent: var(--toolkit);
+}
+.portfolio[data-active='certifications'] {
+  --current-accent: var(--credentials);
+}
+.portfolio[data-active='contact'] {
+  --current-accent: var(--contact);
+}
+
+#experience {
+  --accent: var(--timeline);
+}
+#projects {
+  --accent: var(--projects);
+}
+#skills {
+  --accent: var(--toolkit);
+}
+#certifications {
+  --accent: var(--credentials);
+}
+#contact {
+  --accent: var(--contact);
+}
+
+.folio-section > h2 {
+  color: var(--accent);
+}
+.sidebar a[aria-current] {
+  color: var(--current-accent);
+  border-color: var(--current-accent);
+}
+section[id],
+footer[id],
+article[id],
+#write-email {
+  scroll-margin-top: calc(var(--header-height) + 3.75rem);
+}
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bg);
+}
+.sidebar nav {
+  top: var(--header-height);
+}
+
+.monogram {
+  position: relative;
+  display: inline-block;
+  width: 2.65rem;
+  height: 2.65rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--accent);
+  font: italic 600 1.55rem/1 var(--display);
+}
+.monogram i {
+  position: absolute;
+}
+.monogram i:first-child {
+  left: 0.45rem;
+  top: 0.34rem;
+}
+.monogram i:last-child {
+  right: 0.39rem;
+  bottom: 0.21rem;
+}
+
+.mast-links .header-email {
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--current-accent);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.mast-links .header-email:hover {
+  background: color-mix(in srgb, var(--current-accent) 16%, transparent);
+}
+.hero h1 {
+  font: 600 clamp(5rem, 13vw, 12rem) / 0.78 var(--display);
+  letter-spacing: -0.055em;
+}
+.lamp-instruction {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: #d9b5ff;
+}
+
+.dotted-photo-container {
+  opacity: 0.32;
+  transition: opacity 0.22s;
+}
+.lamp-on .portrait .dotted-photo-container {
+  opacity: 1;
+  filter: grayscale(1) sepia(1) hue-rotate(220deg) saturate(2.4)
+    brightness(1.65);
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(
+    circle 145px at var(--portrait-light-x, 50%) var(--portrait-light-y, 50%),
+    #000 18%,
+    rgb(0 0 0 / 0.18) 100%
+  );
+}
+
+.feedback-form {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 40rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.feedback-form label {
+  display: grid;
+  gap: 0.25rem;
+}
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+}
+.feedback-form textarea {
+  resize: vertical;
+}
+.feedback-form :is(input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+}
+.feedback-form button {
+  justify-self: start;
+  border: 0;
+}
+.footer-controls {
+  margin-top: 1.5rem;
+}
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 0.875rem/1.5 var(--mono);
+}
+.footer-meta small {
+  font-size: inherit;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    top: var(--header-height);
+  }
+  .sidebar nav {
+    top: auto;
   }
 }
-
-.lamp-on .portrait img {
-  opacity: 1;
-}
-
-.lamp-on .portrait:hover {
-  border-color: #d6abff;
+@media (max-width: 590px) {
+  .hero h1 {
+    font-size: clamp(4.2rem, 19vw, 7.2rem);
+  }
 }

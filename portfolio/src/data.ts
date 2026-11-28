@@ -403,7 +403,7 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
     id: 'spotlight-pr',
     role: 'External PR & Judges/Celebrity Management',
     organization: 'Spotlight SLRTCE (Cultural Team)',
-    period: '2024 – 2025',
+    period: '2023',
     badge: 'Event & PR Management',
     highlights: [
       'Core member of the collegiate cultural committee organizing the institute’s flagship annual festivals.',
@@ -471,7 +471,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     role: 'Cybersecurity Intern',
     company: 'SLRTCE Security Cell',
-    period: 'Aug 2025 – Oct 2025',
+    period: 'Aug 2023 – Oct 2023',
     location: 'Mumbai, India',
     bullets: [
       'Conducted vulnerability reconnaissance and drafted structured VAPT (Vulnerability Assessment & Penetration Testing) reports under senior faculty supervision.',

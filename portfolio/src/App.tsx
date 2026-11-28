@@ -1,3 +1,4 @@
+import type { FormEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { DottedPhotoCanvas } from './components/DottedPhotoCanvas';
 import {
@@ -48,15 +49,8 @@ const milestones = [
   },
   {
     year: '2025',
-    title: 'Security, design & NLP',
+    title: 'Design & NLP',
     entries: [
-      {
-        id: 'security',
-        title: EXPERIENCES[2].role,
-        org: EXPERIENCES[2].company,
-        date: EXPERIENCES[2].period,
-        text: 'Practiced vulnerability assessment and documented findings in a supervised college lab.',
-      },
       {
         id: 'design',
         title: 'Design & Presales Intern',
@@ -76,13 +70,22 @@ const milestones = [
   {
     year: '2023–24',
     title: 'Campus & community',
-    entries: EXTRACURRICULARS.map((item) => ({
-      id: item.id,
-      title: item.role,
-      org: item.organization,
-      date: item.period,
-      text: item.highlights[0],
-    })),
+    entries: [
+      {
+        id: 'security',
+        title: EXPERIENCES[2].role,
+        org: EXPERIENCES[2].company,
+        date: EXPERIENCES[2].period,
+        text: 'Practiced vulnerability assessment and documented findings in a supervised college lab.',
+      },
+      ...EXTRACURRICULARS.map((item) => ({
+        id: item.id,
+        title: item.role,
+        org: item.organization,
+        date: item.period,
+        text: item.highlights[0],
+      })),
+    ],
   },
 ];
 
@@ -99,6 +102,8 @@ const projects = [
     summary:
       'A private, multi-turn AI journal that uses Gemini for guided reflection and Firebase to keep entries scoped to each user.',
     liveLink: 'https://github.com/jesicasuthar/luminary-journal',
+    articleLink:
+      'https://medium.com/@jesica.s.suthar/building-luminary-an-isolated-authenticated-ai-journal-powered-by-gemini-and-cloud-run-b8a4b696cb04',
   },
   {
     ...PROJECTS[2],
@@ -124,11 +129,50 @@ const filters = [
   ['leadership-sec', 'Security & leadership'],
 ] as const;
 
+const mumbaiTime = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});
+const mumbaiYear = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  year: 'numeric',
+});
+
+function FooterMeta() {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="footer-meta">
+      <time dateTime={now.toISOString()}>
+        Mumbai · {mumbaiTime.format(now)} IST
+      </time>
+      <small>
+        © {mumbaiYear.format(now)} Jesica Suthar. All rights reserved.
+      </small>
+    </div>
+  );
+}
+
+function composeFeedback(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const subject = encodeURIComponent(String(fields.get('subject')).trim());
+  const body = encodeURIComponent(
+    String(fields.get('message')).trim().replace(/\r?\n/g, '\r\n'),
+  );
+  window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+}
+
 export default function App() {
-  const [portrait, setPortrait] = useState(false);
   const [lampOn, setLampOn] = useState(false);
   const atmosphere = useRef<HTMLDivElement>(null);
-  const portraitFrame = useRef<HTMLButtonElement>(null);
+  const portraitFrame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!lampOn) return;
@@ -140,6 +184,9 @@ export default function App() {
     const aim = (x: number, y: number) => {
       background.style.setProperty('--light-x', `${x}px`);
       background.style.setProperty('--light-y', `${y}px`);
+      const bounds = frame.getBoundingClientRect();
+      frame.style.setProperty('--portrait-light-x', `${x - bounds.left}px`);
+      frame.style.setProperty('--portrait-light-y', `${y - bounds.top}px`);
     };
     const move = (event: PointerEvent) => aim(event.clientX, event.clientY);
     const escape = (event: KeyboardEvent) => {
@@ -161,22 +208,53 @@ export default function App() {
   const [filter, setFilter] = useState<(typeof filters)[number][0]>('all');
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: '-18% 0px -61% 0px' },
-    );
-    sections.forEach(([id]) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
+    const heading = document.querySelector('.masthead');
+    const targets = sections.map(([id]) => document.getElementById(id));
+    let frame = 0;
+    const update = () => {
+      const line = Math.max(100, window.innerHeight * 0.28);
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+      const section = atBottom
+        ? targets[targets.length - 1]
+        : targets
+            .filter(
+              (target) => target && target.getBoundingClientRect().top <= line,
+            )
+            .pop();
+      setActive(section?.id ?? 'about');
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(() => {
+      if (heading)
+        document.documentElement.style.setProperty(
+          '--header-height',
+          `${heading.getBoundingClientRect().height}px`,
+        );
+      schedule();
     });
-    return () => observer.disconnect();
+    if (heading) resize.observe(heading);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+    return () => {
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, []);
 
   return (
-    <div className={lampOn ? 'portfolio lamp-on' : 'portfolio'}>
+    <div
+      className={lampOn ? 'portfolio lamp-on' : 'portfolio'}
+      data-active={active}
+      id="top"
+    >
       <div className="atmosphere" ref={atmosphere} aria-hidden="true">
         <div className="uv-glow" />
         <div className="uv-traces" />
@@ -184,9 +262,13 @@ export default function App() {
       <a className="skip" href="#about">
         Skip to content
       </a>
-      <header className="masthead" id="top">
+      <header className="masthead">
         <a className="wordmark" href="#top">
-          <span>JS</span> Jesica Suthar
+          <span className="monogram" aria-hidden="true">
+            <i>J</i>
+            <i>S</i>
+          </span>{' '}
+          Jesica Suthar
         </a>
         <div className="mast-links">
           <button
@@ -198,6 +280,25 @@ export default function App() {
             <span className="lamp-indicator" aria-hidden="true" />
             UV lamp
           </button>
+          <a
+            className="header-email"
+            href="#write-email"
+            aria-label="Write me an email"
+            title="Write me an email"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </a>
           <a href={GH}>GitHub</a>
           <a href={LINKEDIN}>LinkedIn</a>
           <a href={RESUME} download>
@@ -243,21 +344,12 @@ export default function App() {
                   Download résumé
                 </a>
               </div>
+              <p className="lamp-instruction">
+                Sweep the UV lamp across the portfolio to reveal hidden details.
+              </p>
             </div>
             <figure>
-              <button
-                type="button"
-                className="portrait"
-                ref={portraitFrame}
-                aria-pressed={portrait}
-                aria-label="Reveal original portrait"
-                onPointerMove={({ currentTarget, clientX, clientY }) => {
-                  const bounds = currentTarget.getBoundingClientRect();
-                  currentTarget.style.setProperty('--portrait-light-x', `${clientX - bounds.left}px`);
-                  currentTarget.style.setProperty('--portrait-light-y', `${clientY - bounds.top}px`);
-                }}
-                onClick={() => setPortrait((value) => !value)}
-              >
+              <div className="portrait" ref={portraitFrame}>
                 <DottedPhotoCanvas
                   src="/profile.jpg"
                   alt="Dotted portrait of Jesica Suthar"
@@ -266,20 +358,16 @@ export default function App() {
                   dotSpacing={5}
                   dotRadius={2.1}
                 />
-                <img
-                  className={portrait ? 'revealed' : ''}
-                  src="/profile.jpg"
-                  alt=""
-                />
-              </button>
+              </div>
             </figure>
           </section>
           <section className="about-note" aria-label="About Jesica">
             <p>
               I’ve built UiPath automations, experimented with local
               retrieval-augmented generation, and co-authored research on
-              multi-disease prediction. Outside tech, I write on{' '}
-              <a href={MEDIUM}>Medium</a>, read, and bake.
+              multi-disease prediction. Outside tech, I’m drawn to art, write on{' '}
+              <a href={MEDIUM}>Medium</a> from time to time, and love reading,
+              baking, traveling, and listening to music.
             </p>
           </section>
           <section className="folio-section" id="experience">
@@ -328,6 +416,9 @@ export default function App() {
                   <div className="links project-links">
                     {'researchLink' in project && project.researchLink && (
                       <a href={project.researchLink}>Read the paper</a>
+                    )}
+                    {'articleLink' in project && (
+                      <a href={project.articleLink}>Read on Medium</a>
                     )}
                     {'liveLink' in project && project.liveLink && (
                       <a href={project.liveLink}>View source on GitHub</a>
@@ -397,14 +488,6 @@ export default function App() {
                         PDF
                       </a>
                     )}
-                    {item.verifyUrl && (
-                      <a
-                        href={item.verifyUrl}
-                        aria-label={'Verify ' + item.title}
-                      >
-                        Verify
-                      </a>
-                    )}
                   </div>
                 </li>
               ))}
@@ -416,15 +499,52 @@ export default function App() {
               I'm open to early-career roles in applied AI, automation, and
               cybersecurity.
             </p>
+            <form
+              className="feedback-form"
+              id="write-email"
+              onSubmit={composeFeedback}
+            >
+              <h3>Write me an email</h3>
+              <p>
+                Have a suggestion about the portfolio or one of my projects? I’d
+                love to hear it.
+              </p>
+              <label>
+                Subject
+                <input
+                  name="subject"
+                  required
+                  maxLength={120}
+                  defaultValue="Portfolio feedback"
+                />
+              </label>
+              <label>
+                Message
+                <textarea name="message" required rows={4} maxLength={1500} />
+              </label>
+              <button className="primary" type="submit">
+                Open email draft
+              </button>
+            </form>
             <div className="links contact-links">
-              <a className="primary" href={'mailto:' + EMAIL}>
-                Email me
-              </a>
               <a href={'tel:' + PHONE.replace(/ /g, '')}>Call me</a>
               <a href={LINKEDIN}>LinkedIn</a>
               <a href={GH}>GitHub</a>
               <a href={RESEARCHGATE}>ResearchGate</a>
             </div>
+            <div className="links footer-controls">
+              {lampOn && (
+                <button
+                  type="button"
+                  className="lamp-toggle"
+                  onClick={() => setLampOn(false)}
+                >
+                  Turn off UV lamp
+                </button>
+              )}
+              <a href="#top">Back to top</a>
+            </div>
+            <FooterMeta />
           </footer>
         </main>
       </div>
