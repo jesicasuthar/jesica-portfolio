@@ -19,7 +19,9 @@ import {
 
 const sections = [
   ['about', 'About'],
-  ['experience', 'Timeline'],
+  ['experience', 'Journey'],
+  ['work-experience', 'Work Experience'],
+  ['extracurricular', 'Extracurricular'],
   ['projects', 'Projects'],
   ['skills', 'Toolkit'],
   ['certifications', 'Credentials'],
@@ -29,62 +31,57 @@ const sections = [
 const milestones = [
   {
     year: '2026',
-    title: 'Research & automation',
     entries: [
       {
-        id: 'graduation',
-        title: 'B.E. in Computer Science',
-        org: 'University of Mumbai',
-        date: '2026',
-        text: 'Completed my computer science degree and co-authored a paper on multi-disease prediction.',
+        title:
+          'Graduated with a B.E. in Computer Science from the University of Mumbai',
+        href: '',
       },
       {
-        id: 'intelliqon',
-        title: EXPERIENCES[0].role,
-        org: EXPERIENCES[0].company,
-        date: EXPERIENCES[0].period,
-        text: 'Built UiPath workflows for e-commerce operations and worked with Python and Excel for data processing.',
+        title: 'Co-authored research on multi-disease prediction',
+        href: '#major-project',
+      },
+      {
+        title: 'Joined Intelliqon Technologies as an RPA Analyst Intern',
+        href: '#intelliqon',
       },
     ],
   },
   {
     year: '2025',
-    title: 'Design & NLP',
     entries: [
       {
-        id: 'design',
-        title: 'Design & Presales Intern',
-        org: 'Karapuragaur.ai Technologies',
-        date: EXPERIENCES[1].period,
-        text: 'Designed brochures and LinkedIn content and supported the presales team.',
+        title:
+          'Joined Karapuragaur.ai Technologies as a Design & Presales Intern',
+        href: '#design',
       },
       {
-        id: 'minor',
-        title: 'Healthcare chatbot',
-        org: 'University minor project',
-        date: '2025',
-        text: 'Worked on a BERT-based chatbot for interpreting healthcare questions.',
+        title: 'Worked on a healthcare chatbot for my university minor project',
+        href: '#healthcare-chatbot',
       },
     ],
   },
   {
-    year: '2023–24',
-    title: 'Campus & community',
+    year: '2024',
     entries: [
       {
-        id: 'security',
-        title: EXPERIENCES[2].role,
-        org: EXPERIENCES[2].company,
-        date: EXPERIENCES[2].period,
-        text: 'Practiced vulnerability assessment and documented findings in a supervised college lab.',
+        title: 'Helped organize HackHaven with the CSI student chapter',
+        href: '#csi-head',
       },
-      ...EXTRACURRICULARS.map((item) => ({
-        id: item.id,
-        title: item.role,
-        org: item.organization,
-        date: item.period,
-        text: item.highlights[0],
-      })),
+    ],
+  },
+  {
+    year: '2023',
+    entries: [
+      {
+        title: 'Completed an in-house cybersecurity internship',
+        href: '#security',
+      },
+      { title: 'Began serving as CSI Documentation Head', href: '#csi-head' },
+      {
+        title: 'Joined the Spotlight cultural team and volunteered with NSS',
+        href: '#extracurricular',
+      },
     ],
   },
 ];
@@ -360,29 +357,70 @@ export default function App() {
             </p>
           </section>
           <section className="folio-section" id="experience">
-            <h2>Experience &amp; education</h2>
-            {milestones.map((group) => (
-              <div className="chapter" key={group.year}>
-                <div className="chapter-date">
-                  <span>{group.year}</span>
-                  <h3>{group.title}</h3>
-                </div>
-                <div>
-                  {group.entries.map((entry) => (
-                    <article className="entry" key={entry.id} id={entry.id}>
-                      <p className="eyebrow">{entry.date}</p>
-                      <h4>{entry.title}</h4>
-                      <p className="org">{entry.org}</p>
-                      <p>{entry.text}</p>
-                    </article>
+            <h2>Journey</h2>
+            {milestones.map(({ year, entries }) => (
+              <div className="chapter" key={year}>
+                <h3 className="journey-year">{year}</h3>
+                <ul className="journey-list">
+                  {entries.map(({ title, href }) => (
+                    <li key={title} id={href ? undefined : 'graduation'}>
+                      {href ? <a href={href}>{title}</a> : title}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
-            <span id="extracurricular" className="anchor-alias" />
+          </section>
+          <section className="folio-section" id="work-experience">
+            <h2>Work Experience</h2>
+            {EXPERIENCES.map((internship) => (
+              <article
+                className="chapter experience-entry"
+                id={internship.id}
+                key={internship.id}
+              >
+                <div className="chapter-date">
+                  <span>{internship.period}</span>
+                  <p>{internship.location}</p>
+                </div>
+                <div>
+                  <h3>{internship.role}</h3>
+                  <p className="experience-company">{internship.company}</p>
+                  <ul className="experience-details">
+                    {internship.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                  <ul className="tags" aria-label="Skills used">
+                    {internship.skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </section>
+          <section className="folio-section" id="extracurricular">
+            <h2>Extracurricular</h2>
+            {EXTRACURRICULARS.map((activity) => (
+              <article
+                className="chapter experience-entry"
+                id={activity.id}
+                key={activity.id}
+              >
+                <div className="chapter-date">
+                  <span>{activity.period}</span>
+                </div>
+                <div>
+                  <h3>{activity.role}</h3>
+                  <p className="experience-company">{activity.organization}</p>
+                  <p>{activity.highlights[0]}</p>
+                </div>
+              </article>
+            ))}
           </section>
           <section className="folio-section" id="projects">
-            <h2>Selected projects</h2>
+            <h2>Projects / Work</h2>
             <div className="project-list">
               {projects.map((project) => (
                 <article className="project" key={project.id} id={project.id}>

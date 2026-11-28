@@ -706,3 +706,47 @@ article[id],
 .footer-controls .text-action:hover {
   color: var(--accent);
 }
+
+#work-experience {
+  --accent: #f2ab94;
+}
+
+.portfolio[data-active='work-experience'] {
+  --current-accent: #f2ab94;
+}
+
+#extracurricular {
+  --accent: #c8d896;
+}
+
+.portfolio[data-active='extracurricular'] {
+  --current-accent: #c8d896;
+}
+
+.journey-year {
+  color: var(--accent);
+  font: 500 1.15rem/1.3 var(--mono);
+}
+
+.journey-list,
+.experience-details {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.journey-list li + li,
+.experience-details li + li {
+  margin-top: 0.4rem;
+}
+
+.experience-entry .chapter-date p {
+  margin-top: 0.35rem;
+}
+
+.experience-company {
+  margin: 0.35rem 0 0.65rem;
+}
+
+.experience-details {
+  color: var(--muted);
+}

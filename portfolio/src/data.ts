@@ -436,6 +436,7 @@ export const EXTRACURRICULARS: ExtracurricularItem[] = [
 ];
 
 export interface ExperienceItem {
+  id: string;
   role: string;
   company: string;
   period: string;
@@ -446,6 +447,7 @@ export interface ExperienceItem {
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: 'intelliqon',
     role: 'RPA Analyst Intern',
     company: 'Intelliqon Technologies',
     period: 'Jan 2026 – Mar 2026',
@@ -453,22 +455,25 @@ export const EXPERIENCES: ExperienceItem[] = [
     bullets: [
       'Developed and deployed resilient UiPath automations streamlining Amazon and Flipkart merchant operations (inventory synchronization, listing updates, pricing, and automated daily sales reporting).',
       'Architected custom Python data pipelines leveraging pandas and OpenPyXL to ingest, validate, and cleanse large e-commerce data feeds.',
-      'Implemented robust exception handling frameworks, auto-retry logic, and scheduling on UiPath Orchestrator for 99%+ unattended run reliability.'
+      'Implemented robust exception handling frameworks, auto-retry logic, and scheduling on UiPath Orchestrator for unattended workflows.'
     ],
     skills: ['UiPath Studio', 'Python', 'pandas', 'OpenPyXL', 'Excel Automation', 'RPA Scheduling']
   },
   {
-    role: 'Designing Intern',
-    company: 'Karapuargaur.ai Technologies',
+    id: 'design',
+    role: 'Design & Presales Intern',
+    company: 'Karapuragaur.ai Technologies',
     period: 'Aug 2025 – Oct 2025',
     location: 'Remote',
     bullets: [
+      'Designed brochures and LinkedIn content and supported the presales team.',
       'Engineered modern, responsive web user interfaces utilizing semantic HTML5 and clean CSS3 architectures.',
       'Participated in daily Agile standups, UI/UX critique sessions, and collaborative GitHub version control workflows.'
     ],
     skills: ['HTML5', 'CSS3', 'UI/UX Design', 'Git & GitHub', 'Agile Sprints']
   },
   {
+    id: 'security',
     role: 'Cybersecurity Intern',
     company: 'SLRTCE Security Cell',
     period: 'Aug 2023 – Oct 2023',
