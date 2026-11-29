@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react';
+import type { FormEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { DottedPhotoCanvas } from './components/DottedPhotoCanvas';
 import {
@@ -164,6 +164,12 @@ function composeFeedback(event: FormEvent<HTMLFormElement>) {
     String(fields.get('message')).trim().replace(/\r?\n/g, '\r\n'),
   );
   window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function positionPortraitReveal({ currentTarget, clientX, clientY }: ReactPointerEvent<HTMLDivElement>) {
+  const bounds = currentTarget.getBoundingClientRect();
+  currentTarget.style.setProperty('--reveal-x', `${clientX - bounds.left}px`);
+  currentTarget.style.setProperty('--reveal-y', `${clientY - bounds.top}px`);
 }
 
 export default function App() {
@@ -334,7 +340,12 @@ export default function App() {
               </p>
             </div>
             <figure>
-              <div className="portrait" ref={portraitFrame}>
+              <div
+                className="portrait"
+                ref={portraitFrame}
+                onPointerEnter={positionPortraitReveal}
+                onPointerMove={positionPortraitReveal}
+              >
                 <DottedPhotoCanvas
                   src="/profile.jpg"
                   alt="Dotted portrait of Jesica Suthar"
