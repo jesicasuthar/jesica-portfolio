@@ -691,12 +691,12 @@ article[id],
   transition: opacity 0.25s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .portfolio:not(.lamp-on) .portrait:hover .portrait-photo {
+  .portrait:hover .portrait-photo {
     opacity: 1;
     mask-image: radial-gradient(
-      circle 46px at var(--reveal-x, 50%) var(--reveal-y, 50%),
-      black 36px,
-      transparent 46px
+      circle 26px at var(--reveal-x, 50%) var(--reveal-y, 50%),
+      black 20px,
+      transparent 26px
     );
   }
 }
