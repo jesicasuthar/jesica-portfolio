@@ -88,6 +88,16 @@ const milestones = [
 
 const projects = [
   {
+    id: 'urban-air-quality-assistant',
+    display: 'Urban Air Quality Assistant',
+    year: '2026',
+    badge: 'Web app',
+    summary:
+      'A smog-day planner that combines city-level air quality forecasts with routines tailored to a household’s needs and travel habits. Its assistant uses Chrome’s on-device model where supported and offers built-in guidance on other devices.',
+    tags: ['JavaScript', 'Open-Meteo', 'Chrome Prompt API'],
+    liveLink: 'https://github.com/jesicasuthar/Urbain-Air-Quality-Assistant',
+  },
+  {
     ...PROJECTS[0],
     display: 'Multi-disease prediction',
     summary:
@@ -184,7 +194,13 @@ export default function App() {
     const frame = portraitFrame.current;
     if (!background || !frame) return;
 
+    let lastPosition: [number, number];
     const aim = (x: number, y: number) => {
+      lastPosition = [x, y];
+      const section = document.elementFromPoint(x, y)?.closest('section[id], footer[id]');
+      if (section && sections.some(([id]) => id === section.id)) {
+        background.dataset.pattern = section.id;
+      }
       background.style.setProperty('--light-x', `${x}px`);
       background.style.setProperty('--light-y', `${y}px`);
       const bounds = frame.getBoundingClientRect();
@@ -198,10 +214,13 @@ export default function App() {
 
     const bounds = frame.getBoundingClientRect();
     aim(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+    const reaim = () => aim(...lastPosition);
+    window.addEventListener('scroll', reaim, { passive: true });
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', move, { passive: true });
     window.addEventListener('keydown', escape);
     return () => {
+      window.removeEventListener('scroll', reaim);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerdown', move);
       window.removeEventListener('keydown', escape);
@@ -321,7 +340,7 @@ export default function App() {
               <h1>
                 Jesica
                 <br />
-                <em>Suthar</em>
+                Suthar
               </h1>
               <p className="intro">
                 I’m a computer science graduate working across applied AI,
